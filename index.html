@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Veramari</title>
+<meta name="claude:search" content="A minimalist fine-dining website for a three-course dinner called Veremari: a drink, a main and a dessert, chef profiles and a menu card. Guests can read about each dish and the chefs who made them. White, charcoal and bronze with a banner that rotates through restaurant photos. Also: restaurant site, tasting menu, dinner party page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Roboto:wght@400;500&family=Noto+Serif+Tamil:wght@400&display=swap">
+<style>
+:root{color-scheme:light;--ink:#292b2a;--soft:#4a4a4a;--bronze:#88674f;--pale:#f7f7f7}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:#fff;color:var(--soft);font:17px/1.65 Georgia,"Noto Serif Tamil",serif;overflow-x:clip}
+h1,h2,h3,p,blockquote{margin:0}h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.15;color:var(--ink);text-wrap:balance;overflow-wrap:break-word}
+h2{font-size:clamp(32px,4vw,47px)}h3{font-size:25px}
+button{font:500 14px Roboto,sans-serif;min-height:44px;padding:0 20px;border:2px solid var(--bronze);background:#fff;color:var(--bronze);cursor:pointer}button:hover{background:var(--bronze);color:#fff}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}[hidden]{display:none!important}
+[data-m]{white-space:pre-line}
+.lab{display:flex;align-items:center;gap:12px;color:var(--ink);margin-bottom:14px}.lab::after{content:"";width:64px;border-top:1px solid var(--bronze)}
+.ph-box{position:relative;background:var(--pale);display:grid;place-items:center;overflow:hidden}.ph-box>svg{width:min(56%,300px)}
+.ph-box>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tools{display:none;position:absolute;left:16px;bottom:16px;gap:8px;z-index:2}.photos .tools{display:flex}.ph-box:not(.has) .rm{display:none}
+.editing [data-k]{outline:1px dashed var(--bronze);outline-offset:5px;cursor:text;min-height:1.2em}.editing [data-k]:focus{outline:2px solid var(--bronze)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+nav{position:sticky;top:0;z-index:8;background:#fff;border-bottom:2px solid var(--bronze);display:flex;align-items:center;gap:4px clamp(14px,3vw,34px);padding:8px max(5vw,16px);min-height:62px;font:400 13px Roboto,sans-serif;letter-spacing:.1em}
+nav a{color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{color:var(--bronze)}nav button{margin-left:auto}
+@media(max-width:560px){nav{letter-spacing:0;gap:0 12px}nav button{padding:0 12px}}
+.hero{height:min(78vh,680px);min-height:460px;background:var(--ink)}
+.mo{position:absolute;inset:0;overflow:hidden}.mo::after{content:"";position:absolute;inset:0;background:#0f0d0c80}
+.ph-box .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:sc 32s linear infinite}.sc:first-child{opacity:1}
+@keyframes sc{0%{opacity:0;transform:scale(1)}4.7%,25%{opacity:1}29.7%{opacity:0;transform:scale(1.09)}100%{opacity:0;transform:scale(1.09)}}
+.still .mo *{animation-play-state:paused}.hero.has .mo,.hero.has #still{display:none}
+#still{position:absolute;right:16px;bottom:16px;z-index:2;background:#0006;border:1px solid #fff9;color:#fff}
+@media(prefers-reduced-motion:reduce){.mo *{animation:none!important}#still{display:none}}
+.hero h1{text-shadow:0 2px 24px #000a}
+.hero.has::after{content:"";position:absolute;inset:0;background:#0009}
+.hero h1{position:relative;z-index:1;color:#fff;text-align:center;max-width:min(80vw,900px);font-family:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;font-size:clamp(50px,8.5vw,104px);line-height:1}
+.intro{max-width:1240px;margin:auto;padding:clamp(48px,6vw,84px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 8vw;align-items:center}
+.intro>p{font-size:clamp(20px,2.4vw,26px);line-height:1.5;color:var(--ink)}
+dl{margin:0}dl div{display:grid;grid-template-columns:90px minmax(0,1fr);padding:10px 0;border-bottom:1px solid #ddd}dt{color:var(--bronze)}dd{margin:0}
+@media(max-width:640px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav aria-label="Sections"><a href="#drink">DRINK</a><a href="#main">MAIN</a><a href="#dessert">DESSERT</a><a href="#chefs">CHEFS</a><a href="#menu">MENU</a><button id="edit" type="button" hidden>Edit</button></nav>
+<header class="ph-box hero" data-p="hero" data-alt=""><div class="mo" aria-hidden="true"><img class="sc" style="animation-delay:-1.5s" src="slide1.jpg" alt=""><img class="sc" style="animation-delay:6.5s" src="slide2.jpg" alt=""><img class="sc" style="animation-delay:14.5s" src="slide3.jpg" alt=""><img class="sc" style="animation-delay:22.5s" src="slide4.jpg" alt=""></div>
+<h1 data-k="title">Veremari</h1><button id="still" type="button">Pause</button><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></header>
+<div class="intro"><p data-k="intro" data-m>A three-course dinner: one drink, one main and one dessert.</p>
+<dl><div><dt>Date</dt><dd data-k="date">Add a date</dd></div><div><dt>Time</dt><dd data-k="time">Add a time</dd></div><div><dt>Place</dt><dd data-k="place">Add a place</dd></div></dl></div>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:540px}.split:nth-of-type(even) .txt{order:2}
+.txt{align-self:center;padding:56px clamp(20px,7vw,110px)}.d{margin-top:24px}
+blockquote{font:italic 21px/1.5 "Libre Caslon Text",Georgia,serif;color:var(--ink);margin-top:34px}.who{margin-top:8px;color:var(--bronze)}
+@media(max-width:640px){.split{grid-template-columns:minmax(0,1fr)}.split .txt,.split:nth-of-type(even) .txt{order:2;padding:36px 20px 60px}.split .ph-box{aspect-ratio:1.15}}
+</style>
+<main>
+<section class="split" id="drink">
+<div class="txt"><p class="lab">To drink</p><h2 data-k="drink-name">Name your drink</h2><p class="d" data-k="drink-desc" data-m>Describe it here: what's in it, how it tastes, and why it opens the meal.</p>
+<blockquote data-k="drink-quote" data-m>Space for a quote about the drink</blockquote><p class="who" data-k="drink-who">Who said it</p></div>
+<div class="ph-box " data-p="drink" data-alt="Photo of the drink"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#88674f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M75 70H225C223 130 190 160 150 160S77 130 75 70ZM150 160V245M108 250C120 244 180 244 192 250C180 256 120 256 108 250ZM81 98H219M205 86C180 55 232 50 214 26C246 46 206 66 224 90C226 104 208 100 205 86Z"/></svg><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></div></section>
+<section class="split" id="main">
+<div class="txt"><p class="lab">Main</p><h2 data-k="main-name">Name your main</h2><p class="d" data-k="main-desc" data-m>Describe it here: the star ingredient, how it's cooked, and what's on the plate with it.</p>
+<blockquote data-k="main-quote" data-m>Space for a quote about the main</blockquote><p class="who" data-k="main-who">Who said it</p></div>
+<div class="ph-box " data-p="main" data-alt="Photo of the main"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#88674f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="150" cy="150" r="78"/><circle cx="150" cy="150" r="54"/><path d="M34 85V118C34 130 42 132 42 140V218M50 85V118C50 130 42 132 42 140M42 85V120M258 85C270 105 270 140 264 158H258ZM258 158V218M126 158C126 132 150 124 168 132C188 142 184 168 164 172C146 176 126 174 126 158ZM162 130C168 114 180 112 188 118C182 130 172 134 162 130Z"/></svg><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></div></section>
+<section class="split" id="dessert">
+<div class="txt"><p class="lab">Dessert</p><h2 data-k="dessert-name">Name your dessert</h2><p class="d" data-k="dessert-desc" data-m>Describe it here: the flavours, the texture, and how it ends the night.</p>
+<blockquote data-k="dessert-quote" data-m>Space for a quote about the dessert</blockquote><p class="who" data-k="dessert-who">Who said it</p></div>
+<div class="ph-box " data-p="dessert" data-alt="Photo of the dessert"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#88674f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M55 190H245C238 206 200 210 150 210S62 206 55 190ZM138 210L130 256H170L162 210M85 189C85 125 115 95 150 95S215 125 215 189M120 104C126 122 138 120 141 110C146 124 160 124 163 110C168 120 178 118 180 104"/><circle cx="150" cy="82" r="12"/><path d="M152 70C154 54 164 44 178 40"/></svg><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></div></section>
+<style>
+#chefs{max-width:1240px;margin:auto;padding:clamp(56px,8vw,110px) max(5vw,18px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:44px 32px;margin-top:40px}
+article{max-width:420px}.tall{aspect-ratio:4/5;margin-bottom:20px}.role{color:var(--bronze);margin:6px 0 10px}
+.count{display:none;gap:10px;margin-top:36px}.editing .count{display:flex}
+#menu{background:var(--ink);padding:clamp(48px,8vw,100px) 18px}
+.card{max-width:620px;margin:auto;background:#fff;padding:clamp(40px,8vw,76px) clamp(22px,7vw,64px);text-align:center}
+.card section{margin-top:38px}.card section>p:first-child{color:var(--bronze)}.card h3{margin:4px 0}.x{margin-top:40px;padding-top:30px;border-top:1px solid var(--bronze)}
+footer{background:var(--pale);padding:30px max(5vw,18px);display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}footer a{color:var(--bronze)}
+#bar{position:fixed;inset:auto 0 0;z-index:9;background:#fff;border-top:2px solid var(--bronze);padding:10px max(5vw,18px);display:flex;gap:16px;align-items:center;justify-content:space-between}.editing{padding-bottom:70px}
+</style>
+<section id="chefs"><p class="lab">Meet the chefs</p><h2 data-k="chefs-title">In the kitchen</h2><div class="grid"><article data-chef="1"><div class="ph-box tall" data-p="chef1" data-alt="Chef portrait"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#88674f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M112 108C88 104 86 70 112 68C118 44 182 44 188 68C214 70 212 104 188 108V128H112ZM112 118H188M118 128V150C118 194 182 194 182 150V128M70 262C72 214 100 200 130 194L150 216L170 194C200 200 228 214 230 262M150 216V262"/></svg><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></div><h3 data-k="chef1-name">Chef’s name</h3><p class="role" data-k="chef1-role">Which course they’re cooking</p><p data-k="chef1-bio" data-m>A few lines about the chef</p></article><article data-chef="2"><div class="ph-box tall" data-p="chef2" data-alt="Chef portrait"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#88674f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M112 108C88 104 86 70 112 68C118 44 182 44 188 68C214 70 212 104 188 108V128H112ZM112 118H188M118 128V150C118 194 182 194 182 150V128M70 262C72 214 100 200 130 194L150 216L170 194C200 200 228 214 230 262M150 216V262"/></svg><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></div><h3 data-k="chef2-name">Chef’s name</h3><p class="role" data-k="chef2-role">Which course they’re cooking</p><p data-k="chef2-bio" data-m>A few lines about the chef</p></article><article data-chef="3"><div class="ph-box tall" data-p="chef3" data-alt="Chef portrait"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#88674f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M112 108C88 104 86 70 112 68C118 44 182 44 188 68C214 70 212 104 188 108V128H112ZM112 118H188M118 128V150C118 194 182 194 182 150V128M70 262C72 214 100 200 130 194L150 216L170 194C200 200 228 214 230 262M150 216V262"/></svg><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></div><h3 data-k="chef3-name">Chef’s name</h3><p class="role" data-k="chef3-role">Which course they’re cooking</p><p data-k="chef3-bio" data-m>A few lines about the chef</p></article><article data-chef="4"><div class="ph-box tall" data-p="chef4" data-alt="Chef portrait"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#88674f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M112 108C88 104 86 70 112 68C118 44 182 44 188 68C214 70 212 104 188 108V128H112ZM112 118H188M118 128V150C118 194 182 194 182 150V128M70 262C72 214 100 200 130 194L150 216L170 194C200 200 228 214 230 262M150 216V262"/></svg><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></div><h3 data-k="chef4-name">Chef’s name</h3><p class="role" data-k="chef4-role">Which course they’re cooking</p><p data-k="chef4-bio" data-m>A few lines about the chef</p></article><article data-chef="5"><div class="ph-box tall" data-p="chef5" data-alt="Chef portrait"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#88674f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M112 108C88 104 86 70 112 68C118 44 182 44 188 68C214 70 212 104 188 108V128H112ZM112 118H188M118 128V150C118 194 182 194 182 150V128M70 262C72 214 100 200 130 194L150 216L170 194C200 200 228 214 230 262M150 216V262"/></svg><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></div><h3 data-k="chef5-name">Chef’s name</h3><p class="role" data-k="chef5-role">Which course they’re cooking</p><p data-k="chef5-bio" data-m>A few lines about the chef</p></article><article data-chef="6"><div class="ph-box tall" data-p="chef6" data-alt="Chef portrait"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#88674f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M112 108C88 104 86 70 112 68C118 44 182 44 188 68C214 70 212 104 188 108V128H112ZM112 118H188M118 128V150C118 194 182 194 182 150V128M70 262C72 214 100 200 130 194L150 216L170 194C200 200 228 214 230 262M150 216V262"/></svg><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></div><h3 data-k="chef6-name">Chef’s name</h3><p class="role" data-k="chef6-role">Which course they’re cooking</p><p data-k="chef6-bio" data-m>A few lines about the chef</p></article><article data-chef="7"><div class="ph-box tall" data-p="chef7" data-alt="Chef portrait"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#88674f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M112 108C88 104 86 70 112 68C118 44 182 44 188 68C214 70 212 104 188 108V128H112ZM112 118H188M118 128V150C118 194 182 194 182 150V128M70 262C72 214 100 200 130 194L150 216L170 194C200 200 228 214 230 262M150 216V262"/></svg><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></div><h3 data-k="chef7-name">Chef’s name</h3><p class="role" data-k="chef7-role">Which course they’re cooking</p><p data-k="chef7-bio" data-m>A few lines about the chef</p></article><article data-chef="8"><div class="ph-box tall" data-p="chef8" data-alt="Chef portrait"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="#88674f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M112 108C88 104 86 70 112 68C118 44 182 44 188 68C214 70 212 104 188 108V128H112ZM112 118H188M118 128V150C118 194 182 194 182 150V128M70 262C72 214 100 200 130 194L150 216L170 194C200 200 228 214 230 262M150 216V262"/></svg><span class="tools"><button type="button" class="add">Add photo</button><button type="button" class="rm">Remove</button></span></div><h3 data-k="chef8-name">Chef’s name</h3><p class="role" data-k="chef8-role">Which course they’re cooking</p><p data-k="chef8-bio" data-m>A few lines about the chef</p></article></div>
+<div class="count"><button id="more" type="button">Add a chef</button><button id="less" type="button">Remove last chef</button></div></section>
+<section id="menu"><div class="card"><h2>Menu</h2><section><p>To drink</p><h3 data-k="drink-name">Name your drink</h3><p data-k="drink-short">A few words, such as key ingredients</p></section><section><p>Main</p><h3 data-k="main-name">Name your main</h3><p data-k="main-short">A few words, such as key ingredients</p></section><section><p>Dessert</p><h3 data-k="dessert-name">Name your dessert</h3><p data-k="dessert-short">A few words, such as key ingredients</p></section>
+<p class="x" data-k="menu-extra" data-m>Room for anything else on the menu: snacks, sides, allergy notes</p></div></section>
+</main>
+<footer><span data-k="title">Veremari</span><a href="#drink">Back to the first course</a></footer>
+<div id="bar" hidden><span id="msg" role="status"></span><button id="done" type="button">Done</button></div>
+<input type="file" id="file" accept="image/*" hidden aria-label="Choose a photo">
+<script>{
+const $=i=>document.getElementById(i), els=[...document.querySelectorAll('[data-k]')];
+const val={}, timers={}, chain={}; let db=null, assets=null, on=false, slot='';
+const boxes=[...document.querySelectorAll('[data-p]')], arts=[...document.querySelectorAll('[data-chef]')];
+for(const e of els) e.ph=e.textContent;
+const paint=(k,skip)=>{for(const e of els) if(e.dataset.k===k&&e!==skip&&e!==document.activeElement){const v=val[k]||'';e.textContent=v||e.ph;e.classList.toggle('ph',!v&&k!=='title'&&k!=='intro')}};
+const chefs=()=>Math.min(8,Math.max(1,parseInt(val['chef-count'])||3));
+const pics=()=>{for(const b of boxes){const id=val['photo-'+b.dataset.p]||'',ok=/^[\w.-]+$/.test(id);let i=b.querySelector(':scope>img');
+  if(ok){if(!i){i=new Image;b.prepend(i)}i.alt=b.dataset.alt;const u='img/'+id+'.jpg';if(i.getAttribute('src')!==u)i.src=u}else i?.remove();
+  b.classList.toggle('has',ok);b.querySelector('.add').textContent=ok?'Change photo':'Add photo'}
+  for(const a of arts)a.hidden=+a.dataset.chef>chefs();$('more').disabled=chefs()>7;$('less').disabled=chefs()<2};
+const all=()=>{new Set(els.map(e=>e.dataset.k)).forEach(k=>paint(k));pics()};
+const put=(k,t)=>{val[k]=t;pics();save(k)};
+const say=t=>$('msg').textContent=t;
+const save=k=>{clearTimeout(timers[k]);delete timers[k];const t=val[k];say('Saving…');
+  chain[k]=(chain[k]||Promise.resolve()).then(()=>db.doc('fields/'+k).set({text:t})).then(()=>say('Saved'),()=>say("Couldn't save. You may only have view access."))};
+const take=e=>{const k=e.dataset.k,t=e.innerText.replace(/\n+$/,'').trim();if(t===(val[k]||''))return;val[k]=t;paint(k,e);clearTimeout(timers[k]);timers[k]=setTimeout(()=>save(k),700)};
+const mode=v=>{on=v;document.body.classList.toggle('editing',v);document.body.classList.toggle('photos',v&&!!assets);$('bar').hidden=!v;$('edit').hidden=v;
+  for(const e of els){if(v){e.setAttribute('contenteditable','plaintext-only');if(e.contentEditable!=='plaintext-only')e.contentEditable='true';e.setAttribute('role','textbox');e.setAttribute('aria-label',e.dataset.k.replace('-',' '))}else for(const a of['contenteditable','role','aria-label'])e.removeAttribute(a)}};
+for(const e of els){
+  e.addEventListener('focus',()=>{if(on&&!val[e.dataset.k]&&e.classList.contains('ph')){e.textContent='';e.classList.remove('ph')}});
+  e.addEventListener('input',()=>take(e));
+  e.addEventListener('blur',()=>{const k=e.dataset.k;if(!on)return;if(e.textContent!==e.ph||val[k])take(e);if(timers[k])save(k);setTimeout(()=>paint(k))});
+  e.addEventListener('keydown',v=>{if(v.key==='Enter'&&!('m' in e.dataset)){v.preventDefault();e.blur()}});
+}
+$('done').onclick=()=>{document.activeElement.blur();mode(false);all()};
+for(const b of boxes){b.querySelector('.add').onclick=()=>{slot=b.dataset.p;$('file').click()};b.querySelector('.rm').onclick=()=>put('photo-'+b.dataset.p,'')}
+$('more').onclick=()=>put('chef-count',String(chefs()+1));$('less').onclick=()=>put('chef-count',String(chefs()-1));
+$('file').onchange=async()=>{const f=$('file').files[0],p=slot;$('file').value='';if(!f)return;say('Uploading photo…');
+  let im;try{im=await createImageBitmap(f)}catch{say("That photo type didn't open. Try a JPG or PNG.");return}
+  try{const s=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));put('photo-'+p,(await assets.upload(blob)).id)}
+  catch(e){say("Couldn't upload that photo. "+(e?.message||''))}};
+$('still').onclick=()=>{$('still').textContent=document.querySelector('.hero').classList.toggle('still')?'Play':'Pause'};
+$('edit').onclick=()=>{mode(true);say('Tap outlined text to change it, or add a photo.')};
+Object.assign(val,{"chef1-bio": "Preparing to chef it up in Perth.", "chef1-name": "Meerujan", "chef1-role": "Drink | Main | Dessert", "chef2-bio": "Cooked in the kitchen and will cook in Year 12.", "chef2-name": "Arthana", "chef2-role": "Drink | Main | Dessert", "chef3-bio": "Engineer by day, chef by night.", "chef3-name": "Ragesh", "chef3-role": "Drink | Main | Dessert", "chefs-title": "The masterminds behind the meals...", "date": "23/12/26", "dessert-desc": "A classic Italian dessert with a caramel twist. Crunchy Biscoff biscuits are soaked in coffee and layered with silky mascarpone cream, then finished with a dusting of Biscoff crumbs. Soft, creamy and warmly spiced, it's a sweet, comforting end to the night.", "dessert-name": "Biscoff Tiramisu", "dessert-quote": "\"Eating is a need, Enjoying is an Art.\"", "dessert-short": "Coffee-soaked Biscoff biscuits, mascarpone cream, Biscoff crumb", "dessert-who": "- John Walters", "drink-desc": "A light, refreshing start to the evening. Fresh fruit is blended with cold water, a squeeze of lime and just a touch of sweetness, then poured over ice. It's bright, clean and naturally sweet: the perfect way to wake up the palate before the main event.", "drink-name": "Agua Fresca", "drink-quote": "\"மருந்தென வேண்டாவாம் யாக்கைக்கு அருந்தியது அற்றது போற்றி உணின்\"", "drink-short": "Fresh fruit, lime, a touch of sweetness, served over ice", "drink-who": "- Thirukural 942", "intro": "Welcome! Get ready for a night full of fun and flavours: three delicious courses, great company and memories to keep.\n\nஅன்புடன் வரவேற்கிறோம்! கொண்டாட்டமும் சுவையும் நிறைந்த ஒரு இரவுக்குத் தயாராகுங்கள்: மூன்று சுவையான உணவுகள், இனிய நண்பர்கள், மறக்க முடியாத நினைவுகள்.", "main-desc": "A Thai street-food favourite, brought to the table. Savoury mince is tossed in a smoking-hot wok with garlic, fresh chilli and fragrant holy basil, then glazed in a rich, peppery sauce. Served over steamed rice and crowned with a crispy fried egg (optional). Bold, punchy and impossible to stop eating.", "main-name": "Pad Kra Pow", "main-quote": "\"அமிழ்தினும் ஆற்ற இனிதேதம் மக்கள் சிறுகை அளாவிய கூழ்\"", "main-short": "Holy basil, garlic and chilli stir-fry, jasmine rice                            crispy fried egg (optional)", "main-who": "- Thirukural 64", "menu-extra": "Please let your chefs know about any allergies or dietary needs to your waiter on the night.", "photo-chef1": "a4cf65aeb420bbe908b9b8e213cc45a1", "photo-chef2": "4e49741df6ab89a0d14e113926963f86", "photo-chef3": "d786384c35d0b02fff4e46b987211c93", "photo-dessert": "b1ba9971669e2cdcb23abbc8d9f26b52", "photo-drink": "013757a240b14dadebedc245cc14ca9b", "photo-main": "555e1484736fd2a629d6482ee6c448c8", "place": "3 Tyne Place, Prospect, NSW", "time": "Evening Dinning", "title": "Veramari"});
+all();
+}</script>
+</body></html>
